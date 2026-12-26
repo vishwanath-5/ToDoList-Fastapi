@@ -19,6 +19,13 @@ conn = MongoClient(
     serverSelectionTimeoutMS=10000
 )
 
+try:
+    conn.admin.command("ping")
+    print("MongoDB connected successfully!")
+except Exception as e:
+    print("MongoDB connection failed:", e)
+    raise
+
 @app.get("/", response_class=HTMLResponse)
 async def read_item(request: Request):
     allTodo = list(conn.test.fastapi.find({}))
