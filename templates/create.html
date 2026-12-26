@@ -1,0 +1,18 @@
+{% block create%}
+<div class="container-fluid my-3">
+    <h1>Add a Todo</h1>
+    <form action="/create" method="POST">
+        <div class="mb-3">
+            <label for="title" class="form-label">Todo Title</label>
+            <input type="text" class="form-control" id="title" name="title" placeholder="Enter a title"
+                title="To-do title">
+
+        </div>
+        <div class="mb-3">
+            <label for="Description" class="form-label">Todo Description</label>
+            <input type="text" name='desc' class="form-control" id="desc" placeholder="Enter Description"
+                title="To-dodesc">
+        </div>
+        <button type="submit" class="btn btn-dark">Submit</button>
+    </form>
+</div> {% endblock create%}

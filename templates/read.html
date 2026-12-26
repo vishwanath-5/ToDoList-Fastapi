@@ -1,0 +1,36 @@
+{% block read%}
+<div class="container-fluid my-3">
+    <h1>Your Todos</h1>
+
+    {% if allTodo|length==0%}
+    <div class="alert alert-dark" role="alert">
+        No Todos found. Add your first todo now!
+    </div>
+    {% else %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">SNo</th>
+                <th scope="col">Title</th>
+                <th scope="col">Description</th>
+                <th scope="col">Created At</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        {% for todo in allTodo%}
+        <tbody>
+            <tr>
+                <th scope="row">{{loop.index}}</th>
+                <td>{{todo.title}}</td>
+                <td>{{todo.desc}}</td>
+                <td>{{todo.date_created}}</td>
+                <td>
+                    <a href="/update/{{todo.sno}}" class="btn btn-outline-dark btn-sm me-1">Update</a>
+
+                    <a href="/delete/{{todo.sno}}" class="btn btn-outline-dark btn-sm ms-1">Delete</a>
+                </td>
+            </tr> {% endfor %} {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock read%}
